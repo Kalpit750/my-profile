@@ -1,0 +1,96 @@
+{
+  "menu": [
+    {
+      "id": "chai",
+      "name": "Masala chai",
+      "category": "drinks",
+      "price": 7000,
+      "description": "",
+      "availability": "available",
+      "addons": []
+    },
+    {
+      "id": "latte",
+      "name": "Café latte",
+      "category": "drinks",
+      "price": 14000,
+      "description": "",
+      "availability": "available",
+      "addons": []
+    },
+    {
+      "id": "coldCoffee",
+      "name": "Cold coffee",
+      "category": "drinks",
+      "price": 16000,
+      "description": "",
+      "availability": "available",
+      "addons": []
+    },
+    {
+      "id": "sandwich",
+      "name": "Grilled veg sandwich",
+      "category": "food",
+      "price": 18000,
+      "description": "",
+      "availability": "available",
+      "addons": []
+    },
+    {
+      "id": "wrap",
+      "name": "Paneer wrap",
+      "category": "food",
+      "price": 21000,
+      "description": "",
+      "availability": "available",
+      "addons": []
+    },
+    {
+      "id": "pizza",
+      "name": "Margherita pizza",
+      "category": "food",
+      "price": 28000,
+      "description": "",
+      "availability": "available",
+      "addons": []
+    },
+    {
+      "id": "brownie",
+      "name": "Chocolate brownie",
+      "category": "desserts",
+      "price": 12000,
+      "description": "",
+      "availability": "available",
+      "addons": []
+    },
+    {
+      "id": "cheesecake",
+      "name": "Classic cheesecake",
+      "category": "desserts",
+      "price": 19000,
+      "description": "",
+      "availability": "available",
+      "addons": []
+    }
+  ],
+  "categories": [
+    {
+      "id": "drinks",
+      "name": "Drinks"
+    },
+    {
+      "id": "food",
+      "name": "Food"
+    },
+    {
+      "id": "desserts",
+      "name": "Desserts"
+    }
+  ],
+  "orders": {},
+  "closed": [],
+  "nextTicket": 1,
+  "nextBill": 1,
+  "nextTakeaway": 1,
+  "nextKey": 1
+}

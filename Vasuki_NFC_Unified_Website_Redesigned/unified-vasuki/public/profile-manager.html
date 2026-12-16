@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Profile Manager | Vasuki NFC</title>
+  <link rel="stylesheet" href="storefront.css">
+  <link rel="stylesheet" href="homepage.css">
+  <link rel="stylesheet" href="profile-manager.css">
+  <link rel="stylesheet" href="platform.css">
+  <script src="/homepage.js" defer></script>
+  <script src="platform.js" defer></script>
+  <script src="profile-manager.js" defer></script>
+<link rel="stylesheet" href="/experience.css"></head>
+<body class="manager-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header vsk-header">
+  <div class="container vsk-header-inner">
+    <a class="brand vsk-brand" href="/" aria-label="Vasuki NFC home"><img id="home-brand-image" src="/assets/v-link.png" width="154" height="30" alt="Vasuki NFC"></a>
+    <button class="button button-secondary vsk-menu-toggle" id="vsk-menu-toggle" type="button" aria-expanded="false" aria-controls="vsk-navigation">Menu</button>
+    <div class="vsk-navigation" id="vsk-navigation">
+      <nav class="vsk-main-nav" aria-label="Main navigation">
+        <a href="/shop.html" data-nav="shop">Store</a>
+        <a href="/profile-manager.html" data-nav="profile">Profile Manager</a>
+        <a href="/restaurant.html" data-nav="restaurant">Restaurant &amp; Café</a>
+      </nav>
+      <div class="vsk-header-actions">
+        <button id="home-theme" class="button button-secondary vsk-theme" type="button" aria-label="Dark mode" aria-pressed="false"><span class="theme-indicator" aria-hidden="true"></span><span>Dark mode</span></button>
+        <a class="button button-secondary" id="vsk-nav-login" href="/account.html">Log in</a>
+        <a class="button button-primary" id="vsk-nav-signup" href="/account.html?mode=signup">Sign up</a>
+        <a class="button button-secondary" id="vsk-nav-account" href="/account.html" hidden>Account</a>
+      </div>
+    </div>
+  </div>
+</header>
+  <main id="main" class="container manager-main">
+    <header class="manager-title">
+      <h1>Profile Manager</h1>
+      <p>Edit your digital profile, customise how it looks, and choose how to share it.</p>
+      <p class="platform-status" id="profile-status" role="status" hidden></p>
+    </header>
+    <nav class="manager-nav" aria-label="Profile settings">
+      <a href="#profile-details">Profile details</a><a href="#links">Links</a><a href="#appearance">Appearance</a><a href="#sharing">Share &amp; QR</a><a href="#write-nfc">Write NFC</a><a href="#privacy">Privacy</a><a href="#profile-preview">Preview</a>
+    </nav>
+
+    <div class="manager-layout">
+      <form id="profile-editor" class="manager-editor" hidden>
+        <section id="profile-details" class="manager-panel" aria-labelledby="details-title">
+          <div class="panel-heading"><h2 id="details-title">Profile details</h2><button class="button button-primary" type="submit" disabled id="save-profile">Save profile</button></div>
+          <div class="manager-fields">
+            <label>Full name <input maxlength="64" name="fullName" required></label>
+            <label>Role or headline <input maxlength="90" name="headline" ></label>
+            <div class="wide-field field-stack"><label for="profile-bio">Bio</label><textarea id="profile-bio" maxlength="400" name="bio" rows="3"></textarea></div>
+            <label class="wide-field">Profile photo <input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label>
+            <p id="photo-status" class="manager-help wide-field" role="status">Choose a JPG, PNG or WebP to preview it here.</p>
+          </div>
+        </section>
+
+        <section id="links" class="manager-panel" aria-labelledby="links-title">
+          <h2 id="links-title">Links</h2>
+          <div class="manager-fields">
+            <label>Website <input type="url" name="website" placeholder="https://your-website.com"></label>
+            <label>LinkedIn <input type="url" name="linkedin" placeholder="https://www.linkedin.com/in/your-name"></label>
+            <label>Instagram <input type="url" name="instagram" placeholder="https://www.instagram.com/your-name"></label>
+            <label>Phone <input name="phone" type="tel" maxlength="25"></label>
+            <label>WhatsApp <input name="whatsapp" type="tel" maxlength="25"></label>
+            <label>Contact email <input type="email" name="email"></label>
+          </div>
+        </section>
+
+        <section id="appearance" class="manager-panel" aria-labelledby="appearance-title">
+          <h2 id="appearance-title">Appearance</h2>
+          <fieldset class="theme-picker">
+            <legend class="visually-hidden">Profile theme</legend>
+            <label><input type="radio" name="profileTheme" value="enterprise" checked><span class="theme-chip theme-enterprise"></span>Enterprise</label>
+            <label><input type="radio" name="profileTheme" value="teal"><span class="theme-chip theme-teal"></span>Teal</label>
+            <label><input type="radio" name="profileTheme" value="midnight"><span class="theme-chip theme-midnight"></span>Midnight (Premium)</label>
+          </fieldset>
+          <p class="manager-help" id="theme-trial-status"></p>
+          <button type="button" class="button button-secondary" id="theme-trial">Start 7-day theme trial</button>
+        </section>
+
+        <section id="sharing" class="manager-panel" aria-labelledby="sharing-title">
+          <h2 id="sharing-title">Share &amp; QR</h2>
+          <div class="qr-layout">
+            <img id="profile-qr" width="104" height="104" alt="Digital profile QR code" hidden>
+            <div><p>Publish your profile to share it by QR.</p><a class="button button-secondary" id="qr-download" href="/api/profile/qr" download="vasuki-profile.png" hidden>Download QR</a> <a class="button button-secondary" id="public-preview" hidden>Open public profile</a></div>
+          </div>
+        </section>
+
+        <section id="write-nfc" class="manager-panel" aria-labelledby="nfc-title">
+          <h2 id="nfc-title">Write NFC</h2>
+          <p>Use the profile link when programming a compatible NFC card.</p>
+          <label class="profile-url">Profile link <input readonly></label>
+          <button class="button button-secondary" type="button" data-copy-profile>Copy profile link</button>
+          <button class="button button-primary" type="button" id="write-card" disabled>Write to NFC card</button>
+          <p class="manager-help" id="copy-status" role="status">Publish your profile before writing its link to a card.</p>
+        </section>
+
+        <section id="privacy" class="manager-panel" aria-labelledby="privacy-title">
+          <h2 id="privacy-title">Privacy</h2>
+          <label class="check-field"><input type="checkbox" name="showEmail" checked> Show contact email on the public profile</label>
+          <label class="check-field"><input type="checkbox" name="showLinks" checked> Show website and social links on the public profile</label>
+          <label class="check-field"><input type="checkbox" name="showPhone"> Show phone and WhatsApp on the public profile</label>
+          <label class="check-field"><input type="checkbox" name="published"> Publish profile</label>
+        </section>
+        <section class="manager-panel" aria-labelledby="cards-title">
+          <h2 id="cards-title">Activate a card</h2><p id="linked-cards"></p>
+          <label class="profile-url">Activation code <input id="activation-code" maxlength="32"></label>
+          <button class="button button-secondary" id="claim-card" type="button">Claim card</button>
+          <div id="card-operator" hidden><label class="profile-url">Card label <input id="card-label" maxlength="60"></label><button class="button button-secondary" id="issue-card" type="button">Issue activation code</button><p class="manager-help" id="issued-code" role="status"></p></div>
+        </section>
+        <section class="manager-panel" aria-labelledby="connection-title">
+          <h2 id="connection-title">Connections</h2>
+          <label class="profile-url">Vasuki profile link <input id="connect-url" type="url"></label>
+          <button class="button button-secondary" id="connect-profile" type="button">Send invite</button>
+          <div id="connections"></div>
+        </section>
+        <section class="manager-panel"><h2>Device sessions</h2><p>Only the latest sign-in is active. <a class="inline-link" href="/account.html">View current session</a></p></section>
+      </form>
+
+      <aside id="profile-preview" class="manager-preview" aria-labelledby="preview-title">
+        <h2 id="preview-title">Live preview</h2>
+        <article class="public-profile" data-profile-theme="enterprise">
+          <div class="public-banner"></div>
+          <div class="public-body">
+            <div class="public-avatar" id="preview-avatar"><span id="preview-initials">VN</span><img id="preview-photo" alt="" hidden></div>
+            <h3 id="preview-name">Your name</h3>
+            <p id="preview-headline"></p>
+            <p id="preview-bio"></p>
+            <div class="public-links" id="preview-links"></div>
+          </div>
+        </article>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

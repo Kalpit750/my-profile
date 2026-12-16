@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Explore Vasuki NFC products, digital profiles, Google review tools and software for restaurants, hotels and gaming lounges.">
+  <title>Vasuki NFC | NFC products and business software</title>
+  <link rel="stylesheet" href="storefront.css">
+  <link rel="stylesheet" href="homepage.css">
+  <script src="/homepage.js" defer></script>
+<link rel="stylesheet" href="/experience.css"></head>
+<body class="home-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header vsk-header">
+  <div class="container vsk-header-inner">
+    <a class="brand vsk-brand" href="/" aria-label="Vasuki NFC home"><img id="home-brand-image" src="/assets/v-link.png" width="154" height="30" alt="Vasuki NFC"></a>
+    <button class="button button-secondary vsk-menu-toggle" id="vsk-menu-toggle" type="button" aria-expanded="false" aria-controls="vsk-navigation">Menu</button>
+    <div class="vsk-navigation" id="vsk-navigation">
+      <nav class="vsk-main-nav" aria-label="Main navigation">
+        <a href="/shop.html" data-nav="shop">Store</a>
+        <a href="/profile-manager.html" data-nav="profile">Profile Manager</a>
+        <a href="/restaurant.html" data-nav="restaurant">Restaurant &amp; Café</a>
+      </nav>
+      <div class="vsk-header-actions">
+        <button id="home-theme" class="button button-secondary vsk-theme" type="button" aria-label="Dark mode" aria-pressed="false"><span class="theme-indicator" aria-hidden="true"></span><span>Dark mode</span></button>
+        <a class="button button-secondary" id="vsk-nav-login" href="/account.html">Log in</a>
+        <a class="button button-primary" id="vsk-nav-signup" href="/account.html?mode=signup">Sign up</a>
+        <a class="button button-secondary" id="vsk-nav-account" href="/account.html" hidden>Account</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+  <main id="main" class="container home-main">
+    <section class="launch-hero" aria-labelledby="home-title">
+      <div class="launch-copy">
+        <p class="eyebrow">NFC products and business software</p>
+        <h1 id="home-title">Make every<br>tap count.</h1>
+        <p>Shop NFC products, publish a digital profile, or run your restaurant with one Vasuki account.</p>
+        <div class="launch-actions">
+          <a class="button button-primary" href="/shop.html">Shop NFC products <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="#solutions">Explore the workspace</a>
+        </div>
+      </div>
+      <div class="launch-board">
+        <div class="launch-picker" role="group" aria-label="Preview a workspace">
+          <button type="button" data-preview="store" aria-pressed="true">Store</button>
+          <button type="button" data-preview="profile" aria-pressed="false">Profile</button>
+          <button type="button" data-preview="restaurant" aria-pressed="false">Restaurant</button>
+        </div>
+        <figure class="launch-preview" id="launch-preview">
+          <div class="launch-demo-visual" data-visual="store"><img src="/assets/pvc.webp" alt="Two blank white NFC cards" width="640" height="480"></div>
+          <div class="launch-demo-visual launch-demo-profile" data-visual="profile" hidden>
+            <div class="demo-profile-body"><div class="demo-avatar" aria-hidden="true">AS</div><strong>Aarav Sharma</strong><p>Founder, Studio North</p><div class="demo-profile-links"><span>Website</span><span>LinkedIn</span></div></div>
+          </div>
+          <div class="launch-demo-visual launch-demo-floor" data-visual="restaurant" hidden>
+            <p>Sample floor plan</p>
+            <div class="launch-floor-grid">
+              <div><strong>Table 01</strong><span class="demo-available">Available</span></div>
+              <div><strong>Table 02</strong><span class="demo-preparing">Preparing</span></div>
+              <div><strong>Table 03</strong><span class="demo-ready">Ready</span></div>
+            </div>
+          </div>
+          <figcaption><h2 id="preview-heading">NFC products</h2><p id="preview-description">Printed and blank cards, review stands and accessories.</p><a id="preview-action" href="/shop.html">Browse products <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="solutions" class="launch-solutions" aria-labelledby="solutions-title">
+      <h2 id="solutions-title">What do you want to do?</h2>
+      <div class="launch-grid">
+        <a href="/shop.html" class="solution-tile"><span class="solution-symbol" aria-hidden="true">◫</span><h3>Shop NFC products</h3><p>Browse the catalogue and place a COD order.</p><span class="tile-link">Browse store ↗</span></a>
+        <a href="/profile-manager.html" class="solution-tile"><span class="solution-symbol" aria-hidden="true">◎</span><h3>Manage your profile</h3><p>Edit your details, activate a card and share your QR.</p><span class="tile-link">Open Profile Manager ↗</span></a>
+        <a href="/restaurant.html" class="solution-tile"><span class="solution-symbol" aria-hidden="true">◇</span><h3>Run Restaurant &amp; Café</h3><p>Manage your menu, table orders, kitchen and billing.</p><span class="tile-link">Open restaurant workspace ↗</span></a>
+      </div>
+    </section>
+  </main>
+  <script src="/home-experience.js" defer></script>
+</body>
+</html>

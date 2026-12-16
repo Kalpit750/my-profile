@@ -1,0 +1,198 @@
+.home-page .site-header { border-bottom: 1px solid var(--edge); }
+.home-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: 76px;
+  gap: 20px;
+}
+.home-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; }
+.home-nav a { display: flex; align-items: center; min-height: 44px; font-size: .9rem; font-weight: 650; }
+.home-nav a:hover { color: var(--active); }
+#home-theme { justify-self: end; white-space: nowrap; }
+.theme-indicator { width: 12px; height: 12px; border: 2px solid currentColor; border-radius: 50%; }
+
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 60px);
+  margin-block: 36px 30px;
+  padding: clamp(24px, 4vw, 56px);
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  background: linear-gradient(120deg, var(--surface) 12%, var(--soft));
+}
+.home-copy .eyebrow { margin-bottom: 14px; }
+.home-copy h1 {
+  margin-bottom: 17px;
+  font-size: clamp(2.5rem, 5.65vw, 5.25rem);
+  line-height: .99;
+  letter-spacing: -.064em;
+}
+.home-copy h1 span { color: var(--active); }
+.home-description {
+  color: var(--muted);
+  max-width: 34ch;
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+}
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+.home-actions .button { min-height: 48px; padding-inline: 16px; }
+
+.home-visual {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  column-gap: 14px;
+  min-height: 360px;
+  isolation: isolate;
+  padding: clamp(14px, 2.3vw, 32px);
+  border-radius: 16px;
+  background-color: #18284a;
+  background-image: radial-gradient(ellipse at 80% 10%, #2b539c 0%, transparent 62%),
+    linear-gradient(148deg, #172641, #111b32);
+}
+.workspace-preview {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  min-width: 0;
+  border: 1px solid #dce5f0;
+  border-radius: 11px;
+  overflow: hidden;
+  background: #f8fafc;
+  color: #14213d;
+  box-shadow: 0 16px 35px rgb(4 12 27 / 38%);
+}
+.preview-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 10px;
+  padding: 10px 13px;
+  border-bottom: 1px solid #dce5f0;
+  background: #fff;
+}
+.preview-top img { width: 118px; height: auto; }
+.preview-label { color: #52637b; font-size: .69rem; font-weight: 650; }
+.preview-body { padding: 14px 13px 17px; }
+.preview-body h2 { font-size: clamp(1rem, 1.8vw, 1.4rem); letter-spacing: -.025em; }
+.preview-list {
+  display: grid;
+  gap: 7px;
+  margin: 9px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.preview-list li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 7px 8px;
+  border: 1px solid #e2e9f3;
+  border-radius: 7px;
+  background: #fff;
+}
+.preview-list strong, .preview-list li div span { display: block; }
+.preview-list strong { font-size: .72rem; }
+.preview-list li div span { color: #52637b; font-size: .66rem; }
+.preview-mark {
+  flex: 0 0 7px;
+  align-self: stretch;
+  border-radius: 5px;
+  background: #2563eb;
+}
+.preview-list li:nth-child(2) .preview-mark { background: #527bbf; }
+.preview-list li:nth-child(3) .preview-mark { background: #0d9488; }
+.product-preview {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: end;
+  justify-self: start;
+  width: min(100%, 205px);
+  min-width: 0;
+  margin: 0 0 13px;
+  padding: 6px;
+  border: 1px solid rgb(209 225 252 / 35%);
+  border-radius: 12px;
+  background: #1e3258;
+  box-shadow: 0 14px 34px rgb(4 12 27 / 55%);
+}
+.product-preview img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.67;
+  object-fit: cover;
+  object-position: center 55%;
+  border-radius: 7px;
+}
+.product-preview figcaption {
+  margin: 5px 3px 2px;
+  color: #f1f5fb;
+  font-size: .75rem;
+  font-weight: 650;
+}
+
+.home-solutions {
+  margin-block: 24px 40px;
+  scroll-margin-top: 18px;
+}
+.home-solutions h2 { margin-bottom: 10px; font-size: clamp(1.25rem, 2.4vw, 1.6rem); }
+.solution-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.solution-grid article {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  background: var(--surface);
+}
+.solution-grid h3 { font-size: .95rem; }
+.solution-grid p { margin-top: 4px; color: var(--muted); font-size: .82rem; }
+
+@media (max-width: 1000px) {
+  .home-visual { min-height: 310px; padding: 16px; }
+  .preview-body { padding: 11px; }
+}
+@media (max-width: 820px) {
+  .home-header { gap: 12px; }
+  .home-nav { gap: 14px; }
+  .home-hero { grid-template-columns: 1fr; margin-block: 20px; }
+  .home-copy h1 { font-size: clamp(2.65rem, 8.75vw, 4.5rem); }
+  .home-description { max-width: 46ch; }
+  .home-visual { min-height: 344px; }
+  .solution-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 540px) {
+  .home-header { grid-template-columns: 1fr auto; gap: 0 10px; padding-block: 9px 2px; }
+  .home-header .brand img { height: 27px; }
+  .home-nav { grid-row: 2; grid-column: 1 / -1; gap: 12px; }
+  .home-nav a { min-height: 40px; }
+  .home-hero { padding: 18px; }
+  .home-copy .eyebrow { margin-bottom: 10px; font-size: .69rem; }
+  .home-actions { display: grid; margin-top: 16px; }
+  .home-visual {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.65fr);
+    column-gap: 8px;
+    min-height: 275px;
+    padding: 12px;
+  }
+  .preview-top { gap: 2px 6px; padding: 7px; }
+  .preview-top img { width: 92px; }
+  .preview-label { font-size: .64rem; }
+  .preview-body { padding: 9px; }
+  .preview-list { gap: 4px; margin-top: 6px; }
+  .preview-list li { padding: 5px; gap: 5px; }
+  .preview-list li div span { font-size: .61rem; }
+  .preview-mark { flex-basis: 4px; }
+  .product-preview { padding: 4px; width: min(100%, 128px); }
+  .product-preview figcaption { font-size: .65rem; overflow-wrap: anywhere; }
+  .solution-grid { gap: 8px; }
+}
+
+.preview-link { color: var(--active); text-decoration: underline; text-underline-offset: 3px; }
+.workspace-preview .preview-link { color: #1749b8; }

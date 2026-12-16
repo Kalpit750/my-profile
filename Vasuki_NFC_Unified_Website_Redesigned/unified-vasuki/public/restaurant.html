@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Restaurant &amp; Café | Vasuki NFC</title>
+  <link rel="stylesheet" href="storefront.css">
+  <link rel="stylesheet" href="homepage.css">
+  <link rel="stylesheet" href="restaurant.css">
+  <link rel="stylesheet" href="platform.css">
+  <script src="/homepage.js" defer></script>
+  <script src="platform.js" defer></script>
+  <script src="restaurant-data.js" defer></script>
+  <script src="restaurant.js" defer></script>
+<link rel="stylesheet" href="/experience.css"></head>
+<body class="restaurant-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header vsk-header">
+  <div class="container vsk-header-inner">
+    <a class="brand vsk-brand" href="/" aria-label="Vasuki NFC home"><img id="home-brand-image" src="/assets/v-link.png" width="154" height="30" alt="Vasuki NFC"></a>
+    <button class="button button-secondary vsk-menu-toggle" id="vsk-menu-toggle" type="button" aria-expanded="false" aria-controls="vsk-navigation">Menu</button>
+    <div class="vsk-navigation" id="vsk-navigation">
+      <nav class="vsk-main-nav" aria-label="Main navigation">
+        <a href="/shop.html" data-nav="shop">Store</a>
+        <a href="/profile-manager.html" data-nav="profile">Profile Manager</a>
+        <a href="/restaurant.html" data-nav="restaurant">Restaurant &amp; Café</a>
+      </nav>
+      <div class="vsk-header-actions">
+        <button id="home-theme" class="button button-secondary vsk-theme" type="button" aria-label="Dark mode" aria-pressed="false"><span class="theme-indicator" aria-hidden="true"></span><span>Dark mode</span></button>
+        <a class="button button-secondary" id="vsk-nav-login" href="/account.html">Log in</a>
+        <a class="button button-primary" id="vsk-nav-signup" href="/account.html?mode=signup">Sign up</a>
+        <a class="button button-secondary" id="vsk-nav-account" href="/account.html" hidden>Account</a>
+      </div>
+    </div>
+  </div>
+</header>
+  <main id="main" class="container pos-main">
+    <div class="pos-intro">
+      <div><h1>Restaurant &amp; Café</h1><p>Menu, dine-in, takeaway, kitchen and billing</p></div>
+      <p class="demo-notice">Shared workspace</p>
+    </div>
+
+    <nav class="pos-nav" aria-label="Restaurant workspace" hidden>
+      <button type="button" class="button button-secondary" data-view="floor" aria-controls="floor-view" aria-pressed="true">Tables &amp; POS</button>
+      <button type="button" class="button button-secondary" data-view="menu-admin" aria-controls="menu-admin-view" aria-pressed="false">Menu management</button>
+      <button type="button" class="button button-secondary" data-view="kitchen" aria-controls="kitchen-view" aria-pressed="false">Kitchen <span id="kitchen-count" class="pos-counter" hidden></span></button>
+      <button type="button" class="button button-secondary" data-view="bills" aria-controls="bills-view" aria-pressed="false">Closed bills</button>
+      <button type="button" class="button button-secondary" id="customer-link">Customer menu &amp; QR</button>
+      <button type="button" class="button button-secondary" id="staff-access">Staff access</button>
+      <button type="button" class="button button-secondary" id="floor-settings">Edit floor plan</button>
+    </nav>
+
+    <p id="pos-notice" class="pos-notice" role="status" hidden></p>
+    <section id="floor-view" class="pos-workspace" aria-label="Tables and POS" hidden>
+      <section id="table-floor" class="pos-panel floor-panel" aria-labelledby="floor-title">
+        <div class="pos-panel-heading"><div><h2 id="floor-title">Floor plan</h2><span id="floor-count" class="pos-muted"></span></div>
+        <div id="floor-filters" class="platform-actions" role="group" aria-label="Filter tables">
+          <button class="button button-secondary" type="button" data-floor-filter="all" aria-pressed="true">All tables</button>
+          <button class="button button-secondary" type="button" data-floor-filter="open" aria-pressed="false">Open tables</button>
+          <button class="button button-secondary" type="button" data-floor-filter="free" aria-pressed="false">Available tables</button>
+        </div></div>
+        <div id="floor-plan"></div>
+        <div class="takeaway-heading"><h3>Takeaway</h3><button type="button" class="button button-secondary" id="new-takeaway">New takeaway order</button></div>
+        <div id="takeaway-orders" class="table-grid"></div>
+      </section>
+
+      <div class="service-layout">
+        <section class="pos-panel menu-panel" aria-labelledby="menu-title">
+          <div class="pos-panel-heading"><h2 id="menu-title" tabindex="-1">Menu</h2><div class="mobile-jumps"><a class="inline-link" href="#table-floor">Tables</a><a id="jump-order" class="inline-link" href="#table-order">View order</a></div></div>
+          <div class="menu-toolbar">
+            <div id="menu-filters" role="group" aria-label="Menu category"></div>
+            <label class="visually-hidden" for="menu-search">Search menu</label><input type="search" id="menu-search" placeholder="Search menu" autocomplete="off">
+          </div>
+          <div id="menu-grid"></div>
+        </section>
+
+        <section id="table-order" class="pos-panel order-panel" aria-labelledby="order-title">
+          <div class="pos-panel-heading"><h2 id="order-title" tabindex="-1">Table order</h2><span id="order-status" class="status-label"></span></div>
+          <div id="order-lines"></div>
+          <div id="order-tickets"></div>
+          <label class="pos-field">Kitchen note for next ticket <input id="kitchen-note" maxlength="150" placeholder="e.g. No onions"></label>
+          <div class="order-total"><span>Order total</span><output id="order-total">₹0</output></div>
+          <div class="order-actions">
+            <button type="button" class="button button-primary" id="send-ticket">Send to kitchen</button>
+            <button type="button" class="button button-secondary" id="open-bill">Review bill</button>
+          </div>
+          <p class="pos-muted" id="bill-hint"></p>
+          <button type="button" class="button button-secondary" id="discard-takeaway" hidden>Remove empty takeaway</button>
+        </section>
+      </div>
+    </section>
+    <section id="menu-admin-view" class="pos-workspace" aria-label="Menu management" hidden>
+      <section class="pos-panel" aria-labelledby="category-title">
+        <div class="pos-panel-heading"><h2 id="category-title">Categories</h2><button type="button" id="new-category" class="button button-secondary">Add category</button></div>
+        <div id="category-list" class="admin-categories"></div>
+      </section>
+      <section class="pos-panel" aria-labelledby="menu-admin-title">
+        <div class="pos-panel-heading"><h2 id="menu-admin-title">Menu items</h2><button type="button" id="new-menu-item" class="button button-primary">Add item</button></div>
+        <label class="pos-field admin-search">Find a menu item <input type="search" id="admin-search" placeholder="Search by item or category"></label>
+        <div id="menu-admin-list"></div>
+      </section>
+    </section>
+    <section id="kitchen-view" class="pos-panel" aria-labelledby="kitchen-title" hidden>
+      <div class="pos-panel-heading"><h2 id="kitchen-title">Kitchen tickets</h2></div>
+      <div id="kitchen-board"></div>
+    </section>
+    <section id="bills-view" class="pos-panel" aria-labelledby="bills-title" hidden>
+      <div class="pos-panel-heading"><h2 id="bills-title">Closed bills</h2><strong id="closed-total"></strong></div>
+      <div id="bill-history"></div>
+    </section>
+  </main>
+
+  <dialog id="bill-dialog" aria-labelledby="bill-title">
+    <div class="dialog-heading"><h2 id="bill-title">Review bill</h2><button type="button" class="button button-secondary" id="cancel-bill">Cancel</button></div>
+    <div id="bill-summary"></div>
+    <div class="pos-field"><label for="payment-method">Payment method</label>
+      <select id="payment-method"><option>Cash</option><option>UPI</option><option>Card</option><option>Other</option></select>
+    </div>
+    <p class="pos-muted">Record a payment already received at the counter.</p>
+    <button type="button" class="button button-primary" id="close-bill">Record payment &amp; close</button>
+  </dialog>
+  <dialog id="receipt-dialog" aria-labelledby="receipt-title">
+    <div class="dialog-heading"><h2 id="receipt-title">Closed bill</h2><form method="dialog"><button class="button button-secondary">Close</button></form></div>
+    <div id="receipt-summary"></div>
+  </dialog>
+  <dialog id="category-dialog" aria-labelledby="category-edit-title">
+    <div class="dialog-heading"><h2 id="category-edit-title">Category</h2></div>
+    <form id="category-form" class="pos-form">
+      <label class="pos-field">Category name <input name="name" required maxlength="40"></label>
+      <p class="form-error" id="category-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" data-close="category-dialog" class="button button-secondary">Cancel</button><button class="button button-primary">Save category</button></div>
+    </form>
+  </dialog>
+  <dialog id="item-dialog" aria-labelledby="item-edit-title">
+    <div class="dialog-heading"><h2 id="item-edit-title">Menu item</h2></div>
+    <form id="item-form" class="pos-form">
+      <label class="pos-field">Item name <input name="name" required maxlength="64"></label>
+      <label class="pos-field">Description <input name="description" maxlength="120"></label>
+      <div class="pos-form-pair">
+        <div class="pos-field"><label for="item-category">Category</label><select id="item-category" name="category" required></select></div>
+        <label class="pos-field">Base price (₹) <input name="price" type="number" required min="0" max="99999" step="0.01"></label>
+      </div>
+      <div class="pos-field"><label for="item-availability">Availability</label><select id="item-availability" name="availability"><option value="available">Available</option><option value="sold-out">Sold out</option><option value="hidden">Hidden</option></select></div>
+      <fieldset class="option-editor"><legend>Optional add-ons</legend>
+        <div id="addon-fields"></div><button type="button" id="add-option" class="button button-secondary">Add option</button>
+      </fieldset>
+      <p class="form-error" id="item-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" data-close="item-dialog" class="button button-secondary">Cancel</button><button class="button button-primary">Save item</button></div>
+    </form>
+  </dialog>
+  <dialog id="order-item-dialog" aria-labelledby="order-item-title">
+    <div class="dialog-heading"><h2 id="order-item-title">Add item</h2></div>
+    <form id="order-item-form" class="pos-form">
+      <div id="order-item-options"></div>
+      <label class="pos-field">Item note <input name="note" maxlength="120" placeholder="e.g. Less spicy"></label>
+      <p class="form-error" id="order-item-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" data-close="order-item-dialog" class="button button-secondary">Cancel</button><button class="button button-primary">Add to order</button></div>
+    </form>
+  </dialog>
+  <dialog id="menu-share" aria-labelledby="share-title">
+    <div class="dialog-heading"><h2 id="share-title">Customer menu &amp; QR</h2><form method="dialog"><button class="button button-secondary">Close</button></form></div>
+    <div class="pos-field"><label for="menu-qr-table">Menu QR for</label><select id="menu-qr-table"><option value="">Dine-in and takeaway</option></select></div>
+    <p><img id="customer-qr" class="platform-qr" alt="Customer menu QR code"></p>
+    <div class="platform-actions"><a id="guest-link" class="button button-primary" target="_blank" rel="noopener">Open customer menu</a><a id="guest-qr-download" class="button button-secondary" download="restaurant-menu.png">Download QR</a></div>
+    <p class="pos-muted">Guest orders appear in the kitchen and the selected table or takeaway order.</p>
+  </dialog>
+  <dialog id="staff-dialog" aria-labelledby="staff-title">
+    <div class="dialog-heading"><h2 id="staff-title">Staff access</h2><form method="dialog"><button class="button button-secondary">Close</button></form></div>
+    <p id="staff-status" class="platform-status" role="status" hidden></p>
+    <div id="owner-staff">
+      <div class="pos-field"><label for="staff-role">Invite role</label><select id="staff-role"><option value="service">Service &amp; billing</option><option value="kitchen">Kitchen</option></select></div>
+      <button class="button button-primary" id="issue-invite" type="button">Create staff invite</button>
+      <p id="staff-invite-code" class="platform-tip"></p><div id="staff-list"></div>
+    </div>
+    <div class="pos-field"><label for="join-code">Join with an invite code</label><input id="join-code" maxlength="32"></div>
+    <button class="button button-secondary" id="join-staff" type="button">Join workspace</button>
+  </dialog>
+  <dialog id="floor-dialog" aria-labelledby="floor-settings-title">
+    <div class="dialog-heading"><h2 id="floor-settings-title">Edit floor plan</h2><form method="dialog"><button class="button button-secondary">Close</button></form></div>
+    <div id="floor-editor"></div>
+    <form class="pos-form" id="floor-form">
+      <div class="pos-form-pair"><label class="pos-field">Table number <input type="number" name="number" min="1" max="99" required></label><label class="pos-field">Seats <input type="number" name="seats" min="1" max="100" required></label></div>
+      <label class="pos-field">Zone <input name="zone" maxlength="45" placeholder="Dining room" required></label>
+      <p class="form-error" id="floor-error" role="alert" hidden></p>
+      <button class="button button-primary">Save table</button>
+    </form>
+  </dialog>
+</body>
+</html>
